@@ -4,12 +4,12 @@ const PLAYER = {
     name: 'Андрей Бузмаков',
     position: 'Полузащитник',
     age: 9,
-    number: ,
-    rating: 82,
+    number: 7,
+    rating: 80,
     description: 'Андрюшкаааааа',
     foot: 'Правая',
-    height: ' см',
-    weight: ' кг',
+    height: '140 см',
+    weight: '32 кг',
     photo: '', 
     playstyles: [
 
