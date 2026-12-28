@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Двор</title>
+    <meta property="og:title" content="Двор">
+    <meta property="og:description" content="Дворовая футбольная лига">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-ball">⚽</div>
+            <div class="preloader-title">Двор</div>
+            <div class="preloader-bar">
+                <div class="preloader-bar-fill" id="preloader-fill"></div>
+            </div>
+            <div class="preloader-status" id="preloader-status">Загрузка...</div>
+        </div>
+    </div>
+
+    <button class="theme-toggle" id="theme-toggle">🌙</button>
+
+    <div class="container">
+        <header>
+            <div class="logo"><h1>Двор</h1></div>
+            <p class="subtitle">Дворовая футбольная лига</p>
+        </header>
+
+        <main>
+            <div id="home-page" class="page active">
+                <div class="main-buttons">
+                    <div class="main-button" id="teams-btn">
+                        <div class="button-icon">👥</div>
+                        <div class="button-title">Команды</div>
+                        <div class="button-description">Все команды</div>
+                    </div>
+                    <div class="main-button" id="matches-btn">
+                        <div class="button-icon">📅</div>
+                        <div class="button-title">Матчи</div>
+                        <div class="button-description">История матчей</div>
+                    </div>
+                    <div class="main-button" id="news-btn">
+                        <div class="button-icon">📰</div>
+                        <div class="button-title">Новости</div>
+                        <div class="button-description">Последние новости</div>
+                    </div>
+                    <div class="main-button" id="rules-btn">
+                        <div class="button-icon">📜</div>
+                        <div class="button-title">Регламент</div>
+                        <div class="button-description">Правила лиги</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="teams-page" class="page">
+                <button class="back-button" id="back-from-teams">← Назад к главной</button>
+                <div class="other-yards-container">
+                    <div class="big-icon">🏘️</div>
+                    <h2>Команды</h2>
+                    <div class="yards-list">
+                        <div class="yard-card" id="yard-bees">
+                            <div class="yard-logo">🐝</div>
+                            <div><h3>Пчелки</h3></div>
+                            <div class="yard-subtitle">👆 Нажмите для просмотра состава</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bees-page" class="page">
+                <button class="back-button" id="back-from-bees">← Назад</button>
+                <div class="best-squad-container yard-bees-theme">
+                    <h2>🐝 Пчелки — состав</h2>
+                    <div class="players-grid" id="bees-grid"></div>
+                </div>
+            </div>
+
+            <div id="matches-page" class="page">
+                <button class="back-button" id="back-from-matches">← Назад к главной</button>
+                <div class="matches-container">
+                    <h2>📅 Матчи</h2>
+                    <div class="empty-state">Матчей пока нет</div>
+                </div>
+            </div>
+
+            <div id="news-page" class="page">
+                <button class="back-button" id="back-from-news">← Назад к главной</button>
+                <div class="news-container">
+                    <h2>📰 Новости</h2>
+                    <div class="empty-state">Новостей пока нет</div>
+                </div>
+            </div>
+
+            <div id="rules-page" class="page">
+                <button class="back-button" id="back-from-rules">← Назад к главной</button>
+                <div class="rules-container">
+                    <h2>📜 Регламент</h2>
+                    <div class="empty-state">Регламент пока не заполнен</div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p></p>
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="player-modal">
+        <div class="modal">
+            <button class="modal-close-btn" id="modal-close">×</button>
+            <div class="modal-header">
+                <div class="modal-photo" id="modal-photo"></div>
+                <div class="modal-info">
+                    <h3 id="modal-name">Имя</h3>
+                    <p id="modal-position">Позиция</p>
+                </div>
+                <div class="modal-rating-header">
+                    <div class="rating-value" id="modal-rating">0</div>
+                    <div class="rating-label">Рейтинг</div>
+                </div>
+            </div>
+            <div class="modal-description">
+                <span class="modal-description-label">📝 Краткое описание</span>
+                <span id="modal-description-text"></span>
+            </div>
+            <div class="modal-stats-combined">
+                <div class="modal-stat-item"><div class="modal-stat-label">Рабочая нога</div><div class="modal-stat-value" id="modal-foot">—</div></div>
+                <div class="modal-stat-item"><div class="modal-stat-label">Рост</div><div class="modal-stat-value" id="modal-height">—</div></div>
+                <div class="modal-stat-item"><div class="modal-stat-label">Вес</div><div class="modal-stat-value" id="modal-weight">—</div></div>
+            </div>
+            <div class="playstyles-section" id="modal-playstyles-section">
+                <div class="playstyles-title">🎮 Плейстайлы</div>
+                <div class="playstyles-grid" id="modal-playstyles-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="playstyle-detail-overlay" id="playstyle-detail-overlay">
+        <div class="playstyle-detail-card" id="playstyle-detail-card">
+            <button class="close-btn" id="playstyle-detail-close">✕</button>
+            <div class="playstyle-detail-icon" id="playstyle-detail-icon"></div>
+            <div class="playstyle-detail-name" id="playstyle-detail-name">Название</div>
+            <div class="playstyle-detail-desc" id="playstyle-detail-desc">Описание</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
