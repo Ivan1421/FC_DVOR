@@ -80,9 +80,9 @@ beesGrid.innerHTML = `
             <span class="player-number">#${PLAYER.number}</span>
         </div>
         <div class="player-stats">
+            <div class="stat-item"><div class="stat-value">${PLAYER.height}</div><div class="stat-label">Рост</div></div>
+            <div class="stat-item"><div class="stat-value">${PLAYER.weight}</div><div class="stat-label">Вес</div></div>
             <div class="stat-item"><div class="stat-value">${PLAYER.rating}</div><div class="stat-label">Рейтинг</div></div>
-            <div class="stat-item"><div class="stat-value">${PLAYER.age}</div><div class="stat-label">Возраст</div></div>
-            <div class="stat-item"><div class="stat-value">${PLAYER.playstyles.length}</div><div class="stat-label">Плейст.</div></div>
         </div>
     </div>
 `;
