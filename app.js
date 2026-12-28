@@ -1,4 +1,20 @@
+// ===== ДАННЫЕ =====
+const PLAYER = {
+    id: 'buzmakov',
+    name: 'Андрей Бузмаков',
+    position: 'Полузащитник',
+    age: 9,
+    number: 7,
+    rating: 80,
+    description: 'Андрюшкаааааа',
+    foot: 'Правая',
+    height: '140 см',
+    weight: '32 кг',
+    photo: '', 
+    playstyles: [
 
+    ]
+};
 
 // ===== PRELOADER =====
 window.addEventListener('load', () => {
