@@ -138,6 +138,6 @@
     // ---- примечание внизу ----
     const warning = document.createElement('div');
     warning.className = 'rules-warning';
-    warning.textContent = 'бебебе здесь что то важное';
+    warning.textContent = 'Важно: Лига пока не функционирует в полном объеме, поэтому весь сайт сделан заранее.';
     container.appendChild(warning);
 })();
