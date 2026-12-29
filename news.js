@@ -1,7 +1,5 @@
 
-
 (function () {
-  
     window.NEWS_LOCAL = [
         {
             date: '12.01.2026',
@@ -10,6 +8,8 @@
             tag: 'Лига'
         }
     ];
+
+    window.newsCache = [];
 
    
     if (!document.getElementById('dvor-news-style')) {
@@ -34,6 +34,10 @@
                 font-size: .68rem; font-weight: 800;
                 padding: 3px 11px; border-radius: 999px; margin-top: 8px;
             }
+            .news-item .news-tag-top {
+                background: var(--grad);
+                margin-right: 6px;
+            }
             .news-admin-actions {
                 margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;
             }
@@ -45,29 +49,47 @@
         return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    // ---- Главная функция: загрузить и отрисовать ----
-    window.loadNews = async function () {
-        const container = document.querySelector('.news-container');
-        if (!container) return;
-
-        let items = [];
+    async function fetchNews() {
         if (window.supabaseClient) {
             try {
                 const { data, error } = await window.supabaseClient
-                    .from('news')
-                    .select('*')
-                    .order('id', { ascending: false });
-                if (!error) items = data || [];
-            } catch (e) { items = []; }
-        } else {
-            items = window.NEWS_LOCAL || [];
+                    .from('news').select('*').order('id', { ascending: false });
+                if (!error) return data || [];
+            } catch (e) {}
         }
+        return window.NEWS_LOCAL || [];
+    }
 
-        // Убираем старый пустой placeholder (только верхнеуровневый)
+    function renderTopNews() {
+        const container = document.getElementById('home-top-news');
+        if (!container) return;
+        const items = window.newsCache || [];
+        const top = items.find(n => n.is_top === true);
+        if (!top) {
+            container.style.display = 'none';
+            container.innerHTML = '';
+            return;
+        }
+        container.style.display = '';
+        container.innerHTML = `
+            <div class="home-top-news-badge">📌 ГЛАВНАЯ НОВОСТЬ</div>
+            <div class="home-top-news-title">${esc(top.title || '')}</div>
+            <div class="home-top-news-text">${esc(top.text || '')}</div>
+            <div class="home-top-news-date">${esc(top.date || '')}</div>
+        `;
+        container.onclick = () => {
+            if (typeof showPage === 'function') showPage('news-page');
+            if (typeof window.loadNews === 'function') window.loadNews();
+        };
+    }
+
+    function renderNewsList() {
+        const container = document.querySelector('.news-container');
+        if (!container) return;
+
         const empty = container.querySelector(':scope > .empty-state');
         if (empty) empty.remove();
 
-        // Убираем старый список
         const old = document.getElementById('news-list');
         if (old) old.remove();
 
@@ -76,6 +98,7 @@
         list.className = 'news-list';
         container.appendChild(list);
 
+        const items = window.newsCache || [];
         if (items.length === 0) {
             list.innerHTML = '<div class="empty-state">📭 Новостей пока нет</div>';
             return;
@@ -87,6 +110,7 @@
             const item = document.createElement('div');
             item.className = 'news-item';
             item.innerHTML = `
+                ${n.is_top ? `<span class="news-tag news-tag-top">📌 ГЛАВНАЯ</span>` : ''}
                 <div class="news-date">${esc(n.date || '')}</div>
                 <div class="news-title">${esc(n.title || '')}</div>
                 <div class="news-text">${esc(n.text || '')}</div>
@@ -113,9 +137,14 @@
                 });
             });
         }
+    }
+
+    window.loadNews = async function () {
+        window.newsCache = await fetchNews();
+        renderNewsList();
+        renderTopNews();
     };
 
-    // ---- Показать/скрыть админ-панель на странице новостей ----
     window.updateNewsAdminPanel = function () {
         const panel = document.getElementById('news-admin-panel');
         if (panel) panel.classList.toggle('visible', window.adminLoggedIn === true);
