@@ -101,14 +101,21 @@
                 </div>
             </div>
 
-            <div id="news-page" class="page">
-                <button class="back-button" id="back-from-news">← Назад к главной</button>
-                <div class="news-container">
-                    <h2>📰 Новости</h2>
-                    <div class="empty-state">Новостей пока нет</div>
+<div id="news-page" class="page">
+    <button class="back-button" id="back-from-news">← Назад к главной</button>
+    <div class="news-container">
+        <h2>📰 Новости</h2>
+        <div class="admin-panel" id="news-admin-panel">
+            <div class="admin-welcome">
+                <span>👑 Админ-панель</span>
+                <div class="admin-actions">
+                    <button class="success" id="admin-add-news-btn">➕ Добавить новость</button>
                 </div>
             </div>
-
+        </div>
+        <div class="empty-state">Новостей пока нет</div>
+    </div>
+</div>
             <div id="rules-page" class="page">
                 <button class="back-button" id="back-from-rules">← Назад к главной</button>
                 <div class="rules-container">
@@ -207,14 +214,13 @@
                     <option value="neutral">🏰 Нейтральное</option>
                 </select>
             </div>
-            <div class="form-group">
-                <label>Результат</label>
-                <select id="add-match-result">
-                    <option value="win">🏆 Победа</option>
-                    <option value="loss">❌ Поражение</option>
-                    <option value="away">🏆 Победа соперника</option>
-                </select>
-            </div>
+<div class="form-group">
+    <label>Победитель</label>
+    <select id="add-match-result">
+        <option value="team1">🏆 Победа первой команды</option>
+        <option value="team2">🏆 Победа второй команды</option>
+    </select>
+</div>
             <div class="form-group"><label>Пенальти</label><input type="text" id="add-match-penalty" placeholder="Напр. 4:2"></div>
             <button class="submit-add-btn" id="submit-add-btn">➕ Добавить</button>
             <div class="match-add-status" id="match-add-status"></div>
@@ -246,21 +252,71 @@
                     <option value="neutral">🏰 Нейтральное</option>
                 </select>
             </div>
-            <div class="form-group">
-                <label>Результат</label>
-                <select id="edit-match-result">
-                    <option value="win">🏆 Победа</option>
-                    <option value="loss">❌ Поражение</option>
-                    <option value="away">🏆 Победа соперника</option>
-                </select>
-            </div>
+<div class="form-group">
+    <label>Победитель</label>
+    <select id="edit-match-result">
+        <option value="team1">🏆 Победа первой команды</option>
+        <option value="team2">🏆 Победа второй команды</option>
+    </select>
+</div>
             <div class="form-group"><label>Пенальти</label><input type="text" id="edit-match-penalty"></div>
             <button class="submit-edit-btn" id="submit-edit-btn">💾 Сохранить</button>
             <button class="delete-match-btn" id="delete-match-btn">🗑️ Удалить</button>
             <div class="match-edit-status" id="match-edit-status"></div>
         </div>
     </div>
+<!-- Добавить новость -->
+<div class="modal-overlay" id="news-add-modal">
+    <div class="modal">
+        <button class="modal-close-btn" id="news-add-close">×</button>
+        <h2 style="color:var(--accent); text-align:center; margin-bottom:20px;">➕ Добавить новость</h2>
+        <div class="form-group">
+            <label>Дата</label>
+            <input type="text" id="add-news-date" placeholder="ДД.ММ.ГГГГ">
+        </div>
+        <div class="form-group">
+            <label>Заголовок</label>
+            <input type="text" id="add-news-title" placeholder="Заголовок новости">
+        </div>
+        <div class="form-group">
+            <label>Текст</label>
+            <textarea id="add-news-text" rows="5" placeholder="Текст новости"></textarea>
+        </div>
+        <div class="form-group">
+            <label>Метка (необязательно)</label>
+            <input type="text" id="add-news-tag" placeholder="Напр. Лига">
+        </div>
+        <button class="submit-add-btn" id="submit-add-news-btn">➕ Добавить</button>
+        <div class="match-add-status" id="news-add-status"></div>
+    </div>
+</div>
 
+<!-- Редактировать новость -->
+<div class="modal-overlay" id="news-edit-modal">
+    <div class="modal">
+        <button class="modal-close-btn" id="news-edit-close">×</button>
+        <h2 style="color:var(--accent); text-align:center; margin-bottom:20px;">✏️ Редактировать новость</h2>
+        <div class="form-group">
+            <label>Дата</label>
+            <input type="text" id="edit-news-date">
+        </div>
+        <div class="form-group">
+            <label>Заголовок</label>
+            <input type="text" id="edit-news-title">
+        </div>
+        <div class="form-group">
+            <label>Текст</label>
+            <textarea id="edit-news-text" rows="5"></textarea>
+        </div>
+        <div class="form-group">
+            <label>Метка</label>
+            <input type="text" id="edit-news-tag">
+        </div>
+        <button class="submit-edit-btn" id="submit-edit-news-btn">💾 Сохранить</button>
+        <button class="delete-match-btn" id="delete-news-btn">🗑️ Удалить</button>
+        <div class="match-edit-status" id="news-edit-status"></div>
+    </div>
+</div>
     <script src="app.js"></script>
     <script src="rules.js"></script>
     <script src="news.js"></script>
