@@ -11,7 +11,8 @@ const PLAYER = {
     height: '140 см',
     weight: '32 кг',
     photo: '', 
-    playstyles: []},
+    playstyles: []
+    },
     {
     id: 'asanov',
     name: 'Асанов Давид',
@@ -25,7 +26,7 @@ const PLAYER = {
     weight: '31 кг',
     photo: '', 
     playstyles: []
-}
+},
    {id: 'grigoriev',
     name: 'Григорьев Артем',
     position: 'Нападающий',
@@ -37,7 +38,7 @@ const PLAYER = {
     height: '141 см',
     weight: '34 кг',
     photo: '', 
-    playstyles: []},;
+    playstyles: []};
 
 // ===== PRELOADER =====
 window.addEventListener('load', () => {
