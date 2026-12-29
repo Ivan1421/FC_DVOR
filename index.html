@@ -31,6 +31,7 @@
 
         <main>
             <div id="home-page" class="page active">
+                <div id="home-top-news" class="home-top-news" style="display:none;"></div>
                 <div class="main-buttons">
                     <div class="main-button" id="teams-btn">
                         <div class="button-icon">👥</div>
@@ -286,6 +287,10 @@
             <label>Метка (необязательно)</label>
             <input type="text" id="add-news-tag" placeholder="Напр. Лига">
         </div>
+        <div class="form-checkbox-row">
+            <input type="checkbox" id="add-news-top">
+            <label for="add-news-top">📌 Закрепить как главную новость</label>
+        </div>
         <button class="submit-add-btn" id="submit-add-news-btn">➕ Добавить</button>
         <div class="match-add-status" id="news-add-status"></div>
     </div>
@@ -311,6 +316,10 @@
         <div class="form-group">
             <label>Метка</label>
             <input type="text" id="edit-news-tag">
+        </div>
+        <div class="form-checkbox-row">
+            <input type="checkbox" id="edit-news-top">
+            <label for="edit-news-top">📌 Закрепить как главную новость</label>
         </div>
         <button class="submit-edit-btn" id="submit-edit-news-btn">💾 Сохранить</button>
         <button class="delete-match-btn" id="delete-news-btn">🗑️ Удалить</button>
