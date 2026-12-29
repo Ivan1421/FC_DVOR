@@ -687,3 +687,101 @@ footer {
     text-align: center; margin-top: 6px;
     font-size: .88rem; font-weight: 700; color: var(--muted);
 }
+/* ---------- Главная новость ---------- */
+.home-top-news {
+    position: relative;
+    margin: 0 0 18px;
+    padding: 16px 18px 16px 20px;
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-left: 6px solid var(--accent);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    animation: topNewsIn .45s cubic-bezier(.2,.8,.2,1);
+}
+.home-top-news:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.home-top-news:active { transform: translateY(-1px) scale(.99); }
+.home-top-news::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: topNewsShine 3.2s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes topNewsIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes topNewsShine {
+    0%, 100% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
+}
+.home-top-news-badge {
+    display: inline-block;
+    background: var(--grad);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: .5px;
+    margin-bottom: 8px;
+    animation: topBadgePulse 1.6s ease-in-out infinite;
+}
+@keyframes topBadgePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+.home-top-news-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 5px;
+    line-height: 1.25;
+}
+.home-top-news-text {
+    font-size: .88rem;
+    color: var(--muted);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.home-top-news-date {
+    font-size: .72rem;
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+/* ---------- Чекбоксы в формах ---------- */
+.form-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    padding: 10px 14px;
+    background: var(--accent-soft);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+.form-checkbox-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.form-checkbox-row label {
+    font-weight: 700;
+    font-size: .88rem;
+    color: var(--text);
+    cursor: pointer;
+    margin: 0;
+}
