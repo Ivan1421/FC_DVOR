@@ -7,6 +7,7 @@
     <meta property="og:title" content="Двор">
     <meta property="og:description" content="Дворовая футбольная лига">
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
     <div id="preloader">
@@ -52,6 +53,10 @@
                         <div class="button-description">Правила лиги</div>
                     </div>
                 </div>
+
+                <div style="display: flex; justify-content: center; margin-top: 10px;">
+                    <button class="admin-login-btn" id="admin-login-btn">🔐 Вход для админов</button>
+                </div>
             </div>
 
             <div id="teams-page" class="page">
@@ -81,7 +86,18 @@
                 <button class="back-button" id="back-from-matches">← Назад к главной</button>
                 <div class="matches-container">
                     <h2>📅 Матчи</h2>
-                    <div class="empty-state">Матчей пока нет</div>
+                    <div class="admin-panel" id="admin-panel">
+                        <div class="admin-welcome">
+                            <span>👑 Админ-панель</span>
+                            <div class="admin-actions">
+                                <button class="success" id="admin-add-match-btn">➕ Добавить матч</button>
+                                <button class="danger" id="admin-logout-btn">🚪 Выйти</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="matches-list">
+                        <div class="empty-state">Матчей пока нет</div>
+                    </div>
                 </div>
             </div>
 
@@ -103,10 +119,11 @@
         </main>
 
         <footer>
-            <p></p>
+            <p>Двор © 2026</p>
         </footer>
     </div>
 
+    <!-- Модалка игрока -->
     <div class="modal-overlay" id="player-modal">
         <div class="modal">
             <button class="modal-close-btn" id="modal-close">×</button>
@@ -137,6 +154,7 @@
         </div>
     </div>
 
+    <!-- Модалка плейстайла -->
     <div class="playstyle-detail-overlay" id="playstyle-detail-overlay">
         <div class="playstyle-detail-card" id="playstyle-detail-card">
             <button class="close-btn" id="playstyle-detail-close">✕</button>
@@ -146,8 +164,106 @@
         </div>
     </div>
 
+    <!-- Админ: вход -->
+    <div class="modal-overlay admin-auth-modal" id="admin-auth-modal">
+        <div class="modal">
+            <button class="modal-close-btn" id="admin-auth-close">×</button>
+            <h2 style="color:var(--accent); text-align:center; margin-bottom:20px;">🔐 Вход для администратора</h2>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="admin-email" placeholder="admin@dvor.com">
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="admin-password" placeholder="Пароль">
+            </div>
+            <button class="auth-submit-btn" id="admin-auth-submit">✅ Войти</button>
+            <div class="auth-status" id="admin-auth-status"></div>
+        </div>
+    </div>
+
+    <!-- Админ: добавить матч -->
+    <div class="modal-overlay" id="match-add-modal">
+        <div class="modal">
+            <button class="modal-close-btn" id="match-add-close">×</button>
+            <h2 style="color:var(--accent); text-align:center; margin-bottom:20px;">➕ Добавить матч</h2>
+            <div class="form-row">
+                <div class="form-group"><label>Дата</label><input type="date" id="add-match-date"></div>
+                <div class="form-group"><label>Время</label><input type="time" id="add-match-time"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Команда 1</label><input type="text" id="add-match-team1" value="Пчелки"></div>
+                <div class="form-group"><label>Команда 2</label><input type="text" id="add-match-team2" placeholder="Соперник"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Счёт 1</label><input type="number" id="add-score1" min="0" value="0"></div>
+                <div class="form-group"><label>Счёт 2</label><input type="number" id="add-score2" min="0" value="0"></div>
+            </div>
+            <div class="form-group">
+                <label>Тип матча</label>
+                <select id="add-match-type">
+                    <option value="home">🏠 Домашний</option>
+                    <option value="away">✈️ Выездной</option>
+                    <option value="neutral">🏰 Нейтральное</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Результат</label>
+                <select id="add-match-result">
+                    <option value="win">🏆 Победа</option>
+                    <option value="loss">❌ Поражение</option>
+                    <option value="away">🏆 Победа соперника</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Пенальти</label><input type="text" id="add-match-penalty" placeholder="Напр. 4:2"></div>
+            <button class="submit-add-btn" id="submit-add-btn">➕ Добавить</button>
+            <div class="match-add-status" id="match-add-status"></div>
+        </div>
+    </div>
+
+    <!-- Админ: редактировать матч -->
+    <div class="modal-overlay" id="match-edit-modal">
+        <div class="modal">
+            <button class="modal-close-btn" id="match-edit-close">×</button>
+            <h2 style="color:var(--accent); text-align:center; margin-bottom:20px;">✏️ Редактировать матч</h2>
+            <div class="form-row">
+                <div class="form-group"><label>Дата</label><input type="date" id="edit-match-date"></div>
+                <div class="form-group"><label>Время</label><input type="time" id="edit-match-time"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Команда 1</label><input type="text" id="edit-match-team1"></div>
+                <div class="form-group"><label>Команда 2</label><input type="text" id="edit-match-team2"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Счёт 1</label><input type="number" id="edit-score1" min="0"></div>
+                <div class="form-group"><label>Счёт 2</label><input type="number" id="edit-score2" min="0"></div>
+            </div>
+            <div class="form-group">
+                <label>Тип матча</label>
+                <select id="edit-match-type">
+                    <option value="home">🏠 Домашний</option>
+                    <option value="away">✈️ Выездной</option>
+                    <option value="neutral">🏰 Нейтральное</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Результат</label>
+                <select id="edit-match-result">
+                    <option value="win">🏆 Победа</option>
+                    <option value="loss">❌ Поражение</option>
+                    <option value="away">🏆 Победа соперника</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Пенальти</label><input type="text" id="edit-match-penalty"></div>
+            <button class="submit-edit-btn" id="submit-edit-btn">💾 Сохранить</button>
+            <button class="delete-match-btn" id="delete-match-btn">🗑️ Удалить</button>
+            <div class="match-edit-status" id="match-edit-status"></div>
+        </div>
+    </div>
+
     <script src="app.js"></script>
     <script src="rules.js"></script>
-<script src="news.js"></script>
+    <script src="news.js"></script>
+    <script src="admin.js"></script>
 </body>
 </html>
