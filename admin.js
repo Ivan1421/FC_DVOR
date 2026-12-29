@@ -112,7 +112,7 @@ function esc(s) {
     return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-// Кто победил: 1 или 2. Поддерживает старые значения win/loss/away.
+
 function getMatchWinner(match) {
     const r = match.result;
     if (r === 'team1' || r === 'win') return 1;
@@ -272,6 +272,17 @@ async function deleteMatch() {
 }
 
 // ===== НОВОСТИ =====
+async function unsetOtherTopNews(keepId) {
+    if (!supabaseClient) return;
+    try {
+        if (keepId) {
+            await supabaseClient.from('news').update({ is_top: false }).eq('is_top', true).neq('id', keepId);
+        } else {
+            await supabaseClient.from('news').update({ is_top: false }).eq('is_top', true);
+        }
+    } catch (e) {}
+}
+
 function openAddNewsModal() {
     if (!adminLoggedIn) return;
     $a('news-add-modal').classList.add('active');
@@ -280,6 +291,7 @@ function openAddNewsModal() {
     $a('add-news-title').value = '';
     $a('add-news-text').value = '';
     $a('add-news-tag').value = '';
+    $a('add-news-top').checked = false;
 }
 
 async function addNews() {
@@ -289,15 +301,17 @@ async function addNews() {
         date: $a('add-news-date').value.trim(),
         title: $a('add-news-title').value.trim(),
         text: $a('add-news-text').value.trim(),
-        tag: $a('add-news-tag').value.trim()
+        tag: $a('add-news-tag').value.trim(),
+        is_top: $a('add-news-top').checked === true
     };
     if (!news.title || !news.text) {
         statusEl.textContent = '❌ Заполните заголовок и текст';
         return;
     }
     try {
-        const { error } = await supabaseClient.from('news').insert([news]);
+        const { data, error } = await supabaseClient.from('news').insert([news]).select().single();
         if (error) throw error;
+        if (news.is_top) await unsetOtherTopNews(data.id);
         $a('news-add-modal').classList.remove('active');
         window.loadNews?.();
         alert('✅ Новость добавлена');
@@ -318,6 +332,7 @@ window.openEditNewsModal = async function (id) {
         $a('edit-news-title').value = data.title || '';
         $a('edit-news-text').value = data.text || '';
         $a('edit-news-tag').value = data.tag || '';
+        $a('edit-news-top').checked = data.is_top === true;
     } catch (e) {
         alert('❌ Ошибка загрузки новости');
     }
@@ -330,7 +345,8 @@ async function saveEditNews() {
         date: $a('edit-news-date').value.trim(),
         title: $a('edit-news-title').value.trim(),
         text: $a('edit-news-text').value.trim(),
-        tag: $a('edit-news-tag').value.trim()
+        tag: $a('edit-news-tag').value.trim(),
+        is_top: $a('edit-news-top').checked === true
     };
     if (!news.title || !news.text) {
         statusEl.textContent = '❌ Заполните заголовок и текст';
@@ -339,6 +355,7 @@ async function saveEditNews() {
     try {
         const { error } = await supabaseClient.from('news').update(news).eq('id', currentEditingNewsId);
         if (error) throw error;
+        if (news.is_top) await unsetOtherTopNews(currentEditingNewsId);
         $a('news-edit-modal').classList.remove('active');
         window.loadNews?.();
         alert('✅ Сохранено');
@@ -359,7 +376,6 @@ window.deleteNews = async function (id) {
         alert('❌ Ошибка удаления: ' + error.message);
     }
 };
-
 // ===== Инициализация =====
 document.addEventListener('DOMContentLoaded', async () => {
     const isAdmin = await restoreAdminSession();
