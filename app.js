@@ -6,15 +6,38 @@ const PLAYER = {
     age: 9,
     number: 7,
     rating: 80,
-    description: 'Андрюшкаааааа',
+    description: 'Игрок ДФЛ и ДВОР',
     foot: 'Правая',
     height: '140 см',
     weight: '32 кг',
     photo: '', 
-    playstyles: [
-
-    ]
-};
+    playstyles: []},
+    {
+    id: 'asanov',
+    name: 'Асанов Давид',
+    position: 'Защитник',
+    age: 9,
+    number: 10,
+    rating: 76,
+    description: 'Защитник Двора',
+    foot: 'Правая',
+    height: '138 см',
+    weight: '31 кг',
+    photo: '', 
+    playstyles: []
+}
+   {id: 'grigoriev',
+    name: 'Григорьев Артем',
+    position: 'Нападающий',
+    age: 10,
+    number: 11,
+    rating: 80,
+    description: 'Основатель ДВОР',
+    foot: 'Правая',
+    height: '141 см',
+    weight: '34 кг',
+    photo: '', 
+    playstyles: []},;
 
 // ===== PRELOADER =====
 window.addEventListener('load', () => {
